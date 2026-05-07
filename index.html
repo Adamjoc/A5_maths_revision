@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAIS Maths · IGCSE 0580 Extended</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:     #1B2A45;
+  --navy-mid: #253A5E;
+  --red:      #C0392B;
+  --red-lt:   #E74C3C;
+  --red-pale: #FDECEA;
+  --bg:       #F4F6F9;
+  --white:    #FFFFFF;
+  --text:     #1B2A45;
+  --text-mid: #364D6B;
+  --text-lt:  #7A93B0;
+  --bdr:      #C8D8E8;
+  --shadow:   0 2px 10px rgba(27,42,69,.10);
+  --shadow-lg:0 6px 24px rgba(27,42,69,.16);
+  --rad:      10px;
+  --green:    #1A7A4A; --green-pale:#E6F7EE;
+  --purple:   #6C3483; --purple-pale:#F5EEF8;
+  --teal:     #0E7490; --teal-pale: #E0F4F8;
+  --orange:   #C05000; --orange-pale:#FEF3E2;
+  --amber:    #B7770D; --amber-pale:#FFFBEB;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;}
+
+/* FORMULA STYLING */
+.f{font-family:'Courier New',monospace;background:var(--navy);color:#7FDBFF;padding:1px 5px;border-radius:4px;font-size:.88em;}
+.fb{display:block;font-family:'Courier New',monospace;background:var(--navy);color:#7FDBFF;padding:10px 16px;border-radius:8px;margin:8px 0;font-size:.9rem;text-align:center;letter-spacing:.03em;}
+.step-box{background:var(--amber-pale);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 13px;margin:8px 0;font-size:.82rem;color:var(--text-mid);line-height:1.6;}
+.step-box strong{color:var(--orange);display:block;font-size:.78rem;margin-bottom:2px;}
+.ans-box{background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:8px 13px;margin:8px 0;font-size:.83rem;color:var(--text-mid);}
+.ans-box strong{color:var(--green);}
+
+/* HEADER */
+.hdr{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 3px 18px rgba(0,0,0,.28);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 8px;border-bottom:2px solid var(--red);}
+.hdr-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;color:var(--red-lt);}
+.hdr-sub{font-size:.68rem;color:rgba(255,255,255,.5);text-align:right;line-height:1.4;}
+.tab-nav{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--navy-mid);}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{flex:0 0 auto;padding:9px 15px;background:none;border:none;border-bottom:3px solid transparent;color:rgba(255,255,255,.55);font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.tab-btn:hover{color:var(--red-lt);}
+.tab-btn.active{color:var(--red-lt);border-bottom-color:var(--red-lt);background:rgba(231,76,60,.1);}
+
+/* PANELS */
+.panel{display:none;padding:18px 16px 80px;max-width:860px;margin:0 auto;}
+.panel.active{display:block;}
+.stitle{font-weight:800;font-size:1.4rem;color:var(--navy);margin-bottom:3px;}
+.ssub{font-size:.8rem;color:var(--text-lt);margin-bottom:18px;}
+
+/* BANDS */
+.band{background:linear-gradient(135deg,var(--navy-mid),var(--navy));border-radius:var(--rad);padding:16px 18px;margin-bottom:12px;border-left:5px solid var(--red-lt);overflow:hidden;position:relative;}
+.band::after{content:'';position:absolute;right:-15px;top:-15px;width:90px;height:90px;border-radius:50%;background:rgba(231,76,60,.1);}
+.band h2{font-weight:800;font-size:1.1rem;color:var(--red-lt);margin-bottom:4px;}
+.band p{font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.55;}
+.btag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.7rem;padding:3px 10px;border-radius:20px;margin-top:8px;}
+
+/* INFO CARD */
+.ic{background:var(--white);border-radius:var(--rad);padding:15px 16px;margin-bottom:12px;box-shadow:var(--shadow);border-left:4px solid var(--red);}
+.ic h3{font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:8px;}
+.ic p,.ic li{font-size:.84rem;line-height:1.65;color:var(--text-mid);}
+.ic ul{padding-left:17px;margin-top:5px;}
+.ic li{margin-bottom:3px;}
+.tip{background:var(--red-pale);border:1px solid rgba(192,57,43,.2);border-radius:7px;padding:10px 13px;margin-top:10px;font-size:.81rem;color:var(--text-mid);}
+.tip strong{color:var(--red);}
+
+/* TOPIC PILLS */
+.pill{display:inline-block;font-size:.67rem;font-weight:700;padding:2px 8px;border-radius:11px;text-transform:uppercase;letter-spacing:.04em;}
+.p-num{background:#FEF3E2;color:var(--orange);}
+.p-alg{background:var(--purple-pale);color:var(--purple);}
+.p-geo{background:var(--teal-pale);color:var(--teal);}
+.p-trig{background:var(--green-pale);color:var(--green);}
+.p-stat{background:var(--red-pale);color:var(--red);}
+.p-vec{background:var(--amber-pale);color:var(--amber);}
+
+/* ACCORDION */
+.acc{background:var(--white);border-radius:var(--rad);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;}
+.acc-hdr{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:background .15s;}
+.acc-hdr:hover{background:var(--bg);}
+.uchip{font-weight:700;font-size:.72rem;padding:3px 9px;border-radius:6px;color:#fff;white-space:nowrap;}
+.u-num{background:var(--orange);}
+.u-alg{background:var(--purple);}
+.u-cg{background:var(--teal);}
+.u-geo{background:var(--navy);}
+.u-trig{background:var(--green);}
+.u-vec{background:var(--amber);}
+.u-trans{background:#7D3C98;}
+.u-prob{background:var(--red);}
+.u-stat{background:#2471A3;}
+.aname{font-weight:700;font-size:.95rem;color:var(--navy);flex:1;}
+.achev{color:var(--text-lt);transition:transform .25s;}
+.abody{display:none;padding:0 16px 16px;border-top:1px solid var(--bg);}
+.abody.open{display:block;}
+.acc.open .achev{transform:rotate(180deg);}
+
+/* KP GRID */
+.kpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+@media(max-width:500px){.kpg{grid-template-columns:1fr;}}
+.kpi{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:.82rem;color:var(--text-mid);line-height:1.6;}
+.kpi strong{color:var(--text);display:block;margin-bottom:2px;font-size:.79rem;font-weight:700;}
+.circle-thm{background:linear-gradient(90deg,#E8F4FD,#fff);border-left:3px solid var(--teal);padding:7px 12px;border-radius:0 7px 7px 0;margin:5px 0;font-size:.81rem;color:var(--text-mid);}
+.circle-thm strong{color:var(--teal);font-size:.78rem;}
+
+/* FORMULA REFERENCE TAB */
+.fref-grid{display:grid;gap:8px;}
+.fref-card{background:var(--white);border-radius:9px;box-shadow:var(--shadow);padding:12px 14px;display:none;}
+.fref-card.show{display:block;}
+.fref-name{font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:4px;}
+.fref-formula{font-family:'Courier New',monospace;background:var(--navy);color:#7FDBFF;padding:7px 12px;border-radius:7px;font-size:.85rem;margin:6px 0;display:block;word-break:break-all;}
+.fref-note{font-size:.78rem;color:var(--text-lt);line-height:1.5;}
+
+/* FLASHCARDS */
+.drow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;}
+.dbtn{flex:0 0 auto;padding:6px 14px;border-radius:20px;border:2px solid var(--bdr);background:var(--white);font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text-mid);transition:all .2s;white-space:nowrap;}
+.dbtn.on{background:var(--red);border-color:var(--red);color:#fff;}
+.fca{text-align:center;}
+.fcn{font-size:.78rem;color:var(--text-lt);margin-bottom:8px;}
+.fcn span{font-weight:700;color:var(--red);}
+.pb{background:var(--bdr);border-radius:4px;height:5px;margin-bottom:16px;overflow:hidden;}
+.pf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--red-lt));transition:width .4s;}
+.fcs{perspective:1000px;width:100%;max-width:500px;height:230px;margin:0 auto 16px;cursor:pointer;}
+.fci{width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);position:relative;}
+.fci.fl{transform:rotateY(180deg);}
+.fcf{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow-lg);}
+.fcfr{background:linear-gradient(135deg,var(--navy),var(--navy-mid));}
+.fcbk{background:var(--white);border:2px solid var(--red);transform:rotateY(180deg);}
+.fch{font-size:.66rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.fcq{font-weight:700;font-size:1.1rem;color:var(--red-lt);text-align:center;line-height:1.4;}
+.fct2{font-size:.65rem;color:rgba(255,255,255,.3);margin-top:10px;}
+.fcat{font-weight:700;font-size:.9rem;color:var(--red);margin-bottom:6px;}
+.fcab{font-family:'Courier New',monospace;font-size:.85rem;color:var(--text-mid);text-align:center;line-height:1.65;white-space:pre-line;}
+.fcae{font-size:.73rem;color:var(--text-lt);font-style:italic;margin-top:8px;border-top:1px solid var(--bg);padding-top:6px;width:100%;text-align:center;}
+.fnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;}
+.fb{background:var(--red);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-family:'Poppins',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.fb:hover{background:var(--red-lt);}
+.fb:disabled{background:var(--bdr);color:var(--text-lt);cursor:not-allowed;}
+.fb.sh{background:var(--orange);color:#fff;}
+.cr{display:flex;gap:8px;justify-content:center;margin-top:6px;}
+.cb{padding:7px 16px;border:none;border-radius:20px;font-family:'Poppins',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;}
+.ca{background:#FDECEA;color:var(--red);}
+.co{background:#FEF3E2;color:var(--orange);}
+.cg{background:#E6F7EE;color:var(--green);}
+
+/* PRACTICE */
+.ptabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;}
+.ptabs::-webkit-scrollbar{display:none;}
+.ptb{flex:0 0 auto;padding:6px 14px;border-radius:20px;border:2px solid var(--bdr);background:var(--white);font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text-mid);transition:all .2s;white-space:nowrap;}
+.ptb.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.pp{display:none;}
+.pp.on{display:block;}
+.qb{background:var(--white);border-radius:var(--rad);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
+.qh{background:var(--bg);border-bottom:1px solid var(--bdr);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;}
+.qn{font-weight:700;color:var(--navy);font-size:.85rem;}
+.qm{background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.qbd{padding:13px 14px;}
+.qbd p{font-size:.84rem;color:var(--text);line-height:1.65;margin-bottom:9px;}
+.qbd .qtext{background:var(--bg);border-radius:8px;padding:12px;font-size:.85rem;color:var(--text);margin-bottom:10px;border-left:3px solid var(--navy);}
+.al{min-height:55px;background:var(--bg);border-radius:7px;padding:8px 12px;font-size:.8rem;color:var(--text-lt);font-style:italic;margin-bottom:8px;background-image:repeating-linear-gradient(transparent,transparent 27px,var(--bdr) 27px,var(--bdr) 28px);line-height:2.1;}
+.solbtn{width:100%;background:none;border:2px solid var(--red);color:var(--red);border-radius:8px;padding:8px;font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:4px;}
+.solbtn:hover{background:var(--red);color:#fff;}
+.solbox{display:none;margin-top:10px;}
+.solbox.show{display:block;}
+.sol-step{background:var(--amber-pale);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;padding:9px 12px;margin-bottom:6px;font-size:.82rem;color:var(--text-mid);line-height:1.6;}
+.sol-step .sl{font-weight:700;color:var(--orange);font-size:.76rem;display:block;margin-bottom:2px;}
+.sol-ans{background:var(--green-pale);border-left:3px solid var(--green);border-radius:0 7px 7px 0;padding:9px 12px;margin-top:4px;font-size:.83rem;color:var(--text-mid);}
+.sol-ans strong{color:var(--green);}
+.nc-badge{display:inline-block;background:var(--red-pale);color:var(--red);font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:6px;}
+.c-badge{display:inline-block;background:var(--green-pale);color:var(--green);font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:6px;}
+
+/* SEARCH */
+.sw{position:relative;margin-bottom:12px;}
+.sw input{width:100%;padding:10px 14px 10px 38px;border:2px solid var(--bdr);border-radius:9px;font-family:'Poppins',sans-serif;font-size:.87rem;background:var(--white);color:var(--text);transition:border-color .2s;}
+.sw input:focus{outline:none;border-color:var(--red);}
+.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-lt);}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+.chip{padding:5px 12px;border-radius:20px;border:2px solid var(--bdr);background:var(--white);font-family:'Poppins',sans-serif;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--text-mid);transition:all .2s;}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.gcnt{font-size:.76rem;color:var(--text-lt);margin-bottom:10px;}
+
+@media(max-width:480px){.tab-btn{padding:8px 10px;font-size:.72rem;}.stitle{font-size:1.2rem;}.fcs{height:200px;}.fcq{font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img id="logo" alt="SAIS" style="height:42px;width:auto;border-radius:4px;">
+      <div>
+        <div class="hdr-logo">Maths · IGCSE</div>
+        <div style="font-size:.62rem;color:rgba(255,255,255,.5);font-family:'Poppins',sans-serif;">Santo António International School</div>
+      </div>
+    </div>
+    <div class="hdr-sub">Cambridge 0580 Extended<br>A5 · Year 10</div>
+  </div>
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('ov',this)">📋 Papers</button>
+    <button class="tab-btn" onclick="showTab('tp',this)">📐 Topics</button>
+    <button class="tab-btn" onclick="showTab('fm',this)">∑ Formulae</button>
+    <button class="tab-btn" onclick="showTab('fc',this)">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="showTab('pr',this)">✏️ Practice</button>
+  </nav>
+</header>
+
+<!-- ══════ PAPERS ══════ -->
+<div id="tab-ov" class="panel active">
+  <div class="stitle">Exam Structure</div>
+  <div class="ssub">Cambridge IGCSE Mathematics 0580 Extended · Papers 2 and 4 · Grades A*–E</div>
+
+  <div class="band">
+    <h2>Paper 2 — Non-Calculator <span style="font-size:.75rem;opacity:.7">(Extended)</span></h2>
+    <p>2 hours &nbsp;·&nbsp; 100 marks &nbsp;·&nbsp; 50% of grade &nbsp;·&nbsp; No calculator allowed</p>
+    <p style="margin-top:4px">Mix of short structured questions and longer multi-part questions. All topics examinable. Formula sheet provided.</p>
+    <div class="btag">Algebraic fluency · Mental arithmetic · Exact values · Show that proofs</div>
+  </div>
+
+  <div class="band">
+    <h2>Paper 4 — Calculator <span style="font-size:.75rem;opacity:.7">(Extended)</span></h2>
+    <p>2 hours &nbsp;·&nbsp; 100 marks &nbsp;·&nbsp; 50% of grade &nbsp;·&nbsp; Scientific calculator required</p>
+    <p style="margin-top:4px">Mix of structured and unstructured questions, including real-world problem-solving contexts. Formula sheet provided.</p>
+    <div class="btag">Functions · Trigonometry · Statistics · Constructions · Vectors</div>
+  </div>
+
+  <div class="ic">
+    <h3>What the formula sheet gives you</h3>
+    <p>Cambridge provides a formula sheet with both papers. It includes:</p>
+    <ul>
+      <li>Quadratic formula: <span class="f">x = (−b ± √(b²−4ac)) / 2a</span></li>
+      <li>Sine rule, cosine rule, and area formula: <span class="f">½ab sinC</span></li>
+      <li>Area and volume formulas for curved shapes (sphere, cone, cylinder)</li>
+    </ul>
+    <div class="tip"><strong>Important:</strong> Having the formula is not enough — examiners test whether you know <em>when</em> and <em>how</em> to use it. There are many formulas NOT on the sheet: compound interest, nth term of sequences, gradient, etc. You must know these by heart.</div>
+  </div>
+
+  <div class="ic">
+    <h3>Key exam technique rules</h3>
+    <ul>
+      <li><strong>Always show working.</strong> Method marks are awarded even when the final answer is wrong. A bare answer scores zero if incorrect.</li>
+      <li><strong>"Show that" questions</strong> — the answer is given. You must derive it step by step. Simply substituting in and confirming earns zero.</li>
+      <li><strong>Units</strong> — always include them. Omitting cm², kg or ° can cost marks.</li>
+      <li><strong>Rounding</strong> — give answers to 3 significant figures unless told otherwise. Never round intermediate values.</li>
+      <li><strong>Accuracy marks (A)</strong> require exact or correctly rounded answers. Method marks (M) are for correct approach even with arithmetic slips.</li>
+      <li><strong>Diagrams</strong> — not to scale unless stated. Use the given information, not your ruler.</li>
+    </ul>
+  </div>
+
+  <div class="ic">
+    <h3>Topic areas — Extended syllabus</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;">
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-num">E1</span>Number</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-alg">E2</span>Algebra &amp; Functions</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-geo">E3</span>Coordinate Geometry</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-geo">E4</span>Geometry</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-trig">E5</span>Mensuration</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-trig">E6</span>Trigonometry</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-vec">E7</span>Vectors</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-alg">E8</span>Transformations &amp; Matrices</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-stat">E9</span>Probability</div>
+      <div style="font-size:.82rem;display:flex;align-items:center;gap:7px;"><span class="pill p-stat">E10</span>Statistics</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ TOPICS ══════ -->
+<div id="tab-tp" class="panel">
+  <div class="stitle">Topic Summaries</div>
+  <div class="ssub">Tap any topic to expand · Key methods, formulas and watch-outs</div>
+
+  <!-- NUMBER -->
+  <div class="acc" id="a-num">
+    <div class="acc-hdr" onclick="tog('num')"><span class="uchip u-num">E1</span><span class="aname">Number</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-num">
+      <div class="kpg">
+        <div class="kpi"><strong>Laws of Indices</strong>
+          aᵐ × aⁿ = aᵐ⁺ⁿ &nbsp;·&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ &nbsp;·&nbsp; (aᵐ)ⁿ = aᵐⁿ<br>
+          a⁰ = 1 &nbsp;·&nbsp; a⁻ⁿ = 1/aⁿ &nbsp;·&nbsp; a^(1/n) = ⁿ√a &nbsp;·&nbsp; a^(m/n) = (ⁿ√a)ᵐ
+        </div>
+        <div class="kpi"><strong>Standard Form</strong>
+          Write as <span class="f">A × 10ⁿ</span> where 1 ≤ A &lt; 10 and n is an integer.<br>
+          Multiply: multiply A values, add powers of 10.<br>
+          Divide: divide A values, subtract powers.
+        </div>
+        <div class="kpi"><strong>Upper &amp; Lower Bounds</strong>
+          If x = 3.7 (1 d.p.): Lower bound = 3.65, Upper bound = 3.75.<br>
+          For max result: use max ÷ min or max × max. For min: reverse.
+        </div>
+        <div class="kpi"><strong>Recurring Decimals → Fractions</strong>
+          Let x = 0.̄7̄2̄. Then 100x = 72.̄7̄2̄. Subtract: 99x = 72. So x = 72/99 = 8/11.
+        </div>
+        <div class="kpi"><strong>Compound Interest</strong>
+          <span class="f">A = P(1 + r/100)ⁿ</span> where P = principal, r = rate %, n = years.<br>
+          For depreciation: <span class="f">A = P(1 − r/100)ⁿ</span>
+        </div>
+        <div class="kpi"><strong>Ratio &amp; Proportion</strong>
+          Direct: y ∝ x → y = kx. Inverse: y ∝ 1/x → y = k/x.<br>
+          Find k by substituting known values. Extended: y ∝ x², y ∝ √x, etc.
+        </div>
+      </div>
+      <div class="tip"><strong>⚠️ Common error:</strong> With bounds in division, the MAXIMUM of A÷B uses the max of A and the MIN of B. Think carefully before choosing which combination to use.</div>
+    </div>
+  </div>
+
+  <!-- ALGEBRA -->
+  <div class="acc" id="a-alg">
+    <div class="acc-hdr" onclick="tog('alg')"><span class="uchip u-alg">E2</span><span class="aname">Algebra &amp; Functions</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-alg">
+      <div class="kpg">
+        <div class="kpi"><strong>Factorising — types</strong>
+          Common factor: <span class="f">6x²+4x = 2x(3x+2)</span><br>
+          Difference of squares: <span class="f">a²−b² = (a+b)(a−b)</span><br>
+          Quadratic: <span class="f">x²+5x+6 = (x+2)(x+3)</span><br>
+          Grouping: for 4-term expressions
+        </div>
+        <div class="kpi"><strong>Solving Quadratics</strong>
+          1. Factorise (if possible)<br>
+          2. Quadratic formula: <span class="f">x = (−b ± √(b²−4ac)) / 2a</span><br>
+          3. Complete the square: <span class="f">x²+6x = (x+3)²−9</span>
+        </div>
+        <div class="kpi"><strong>Simultaneous Equations</strong>
+          Elimination: multiply to make coefficients equal, then add/subtract.<br>
+          Substitution: rearrange one equation, substitute into other.<br>
+          One linear + one quadratic: substitute linear into quadratic.
+        </div>
+        <div class="kpi"><strong>Sequences</strong>
+          Linear nth term: <span class="f">aₙ = a + (n−1)d</span><br>
+          Quadratic nth term: starts with <span class="f">an²</span> — use second differences.<br>
+          Geometric: multiply by common ratio each time.
+        </div>
+        <div class="kpi"><strong>Inequalities</strong>
+          Solve like an equation but flip the sign when multiplying/dividing by a negative.<br>
+          <span class="f">−2x &gt; 6 → x &lt; −3</span><br>
+          Show on number line: open circle = strict (&lt; &gt;), closed = (≤ ≥).
+        </div>
+        <div class="kpi"><strong>Functions — Domain &amp; Range</strong>
+          f(x) = function. Domain = allowed x values. Range = resulting f(x) values.<br>
+          Composite: <span class="f">fg(x) = f(g(x))</span> — apply g first, then f.<br>
+          Inverse: <span class="f">f⁻¹(x)</span> — swap x and y, rearrange for y.
+        </div>
+        <div class="kpi"><strong>Differentiation (basic)</strong>
+          <span class="f">y = axⁿ → dy/dx = naxⁿ⁻¹</span><br>
+          Gradient of curve at a point: substitute x into dy/dx.<br>
+          Turning point: set dy/dx = 0, solve for x.
+        </div>
+        <div class="kpi"><strong>Algebraic Fractions</strong>
+          Simplify by factorising numerator and denominator first.<br>
+          Add/subtract: find common denominator.<br>
+          Multiply: top × top, bottom × bottom; cancel common factors.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COORDINATE GEOMETRY -->
+  <div class="acc" id="a-cg">
+    <div class="acc-hdr" onclick="tog('cg')"><span class="uchip u-cg">E3</span><span class="aname">Coordinate Geometry</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-cg">
+      <div class="kpg">
+        <div class="kpi"><strong>Gradient, Midpoint, Length</strong>
+          Gradient: <span class="f">m = (y₂−y₁)/(x₂−x₁)</span><br>
+          Midpoint: <span class="f">((x₁+x₂)/2, (y₁+y₂)/2)</span><br>
+          Length: <span class="f">d = √((x₂−x₁)²+(y₂−y₁)²)</span>
+        </div>
+        <div class="kpi"><strong>Equation of a Line</strong>
+          y = mx + c form: m = gradient, c = y-intercept.<br>
+          Given point (x₁,y₁) and gradient m: <span class="f">y−y₁ = m(x−x₁)</span><br>
+          Parallel lines: same gradient. Perpendicular: m₂ = −1/m₁.
+        </div>
+        <div class="kpi"><strong>Graphs of Functions</strong>
+          Quadratic: y = ax² + bx + c → parabola (∪ if a&gt;0, ∩ if a&lt;0)<br>
+          Cubic: y = ax³ → S-shaped<br>
+          Reciprocal: y = a/x → two hyperbola branches<br>
+          Exponential: y = aˣ → always positive, passes through (0,1)
+        </div>
+        <div class="kpi"><strong>Transformations of Graphs</strong>
+          y = f(x) + a: translate by vector (0, a) — shift up/down<br>
+          y = f(x + a): translate by (−a, 0) — shift left/right<br>
+          y = af(x): stretch parallel to y-axis, scale factor a<br>
+          y = −f(x): reflection in x-axis
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEOMETRY -->
+  <div class="acc" id="a-geo">
+    <div class="acc-hdr" onclick="tog('geo')"><span class="uchip u-geo">E4</span><span class="aname">Geometry — Angles, Circles &amp; Similarity</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-geo">
+      <div class="kpg">
+        <div class="kpi"><strong>Angle facts</strong>
+          Angles on a line: 180°. Around a point: 360°.<br>
+          Parallel lines: alternate angles equal (Z), co-interior angles add to 180° (C), corresponding angles equal (F).<br>
+          Interior angle of regular n-gon: <span class="f">(n−2)×180 / n</span>
+        </div>
+        <div class="kpi"><strong>Similar shapes</strong>
+          If linear scale factor = k:<br>
+          Area scale factor = k²<br>
+          Volume scale factor = k³<br>
+          Always identify the scale factor first from the given lengths.
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:6px;">Circle Theorems — 8 to know</div>
+      <div class="circle-thm"><strong>1. Angle at centre = 2 × angle at circumference</strong>Both subtended by the same arc.</div>
+      <div class="circle-thm"><strong>2. Angles in the same segment are equal</strong>Angles subtended by the same chord, same side.</div>
+      <div class="circle-thm"><strong>3. Angle in a semicircle = 90°</strong>The diameter subtends a right angle at the circumference.</div>
+      <div class="circle-thm"><strong>4. Opposite angles of a cyclic quadrilateral add to 180°</strong>All four vertices lie on the circle.</div>
+      <div class="circle-thm"><strong>5. Tangent ⊥ radius at point of contact</strong>The tangent to a circle is perpendicular to the radius at that point.</div>
+      <div class="circle-thm"><strong>6. Two tangents from an external point are equal in length</strong>And the line from external point to centre bisects the angle between the tangents.</div>
+      <div class="circle-thm"><strong>7. Alternate segment theorem</strong>Angle between tangent and chord = angle in alternate segment.</div>
+      <div class="circle-thm"><strong>8. Perpendicular from centre bisects a chord</strong>And vice versa.</div>
+      <div class="tip"><strong>In proofs:</strong> Always state the theorem by name and explain why it applies. "Angle in semicircle = 90° because AB is a diameter" earns full marks. "90°" alone does not.</div>
+    </div>
+  </div>
+
+  <!-- MENSURATION -->
+  <div class="acc" id="a-men">
+    <div class="acc-hdr" onclick="tog('men')"><span class="uchip u-trig">E5</span><span class="aname">Mensuration</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-men">
+      <div class="kpg">
+        <div class="kpi"><strong>Areas (2D)</strong>
+          Triangle: ½bh &nbsp;·&nbsp; Parallelogram: bh<br>
+          Trapezium: ½(a+b)h &nbsp;·&nbsp; Circle: πr²<br>
+          Sector: (θ/360)×πr²
+        </div>
+        <div class="kpi"><strong>Arc length &amp; Sector area</strong>
+          Arc length: <span class="f">L = (θ/360) × 2πr</span><br>
+          Sector area: <span class="f">A = (θ/360) × πr²</span><br>
+          where θ is in degrees.
+        </div>
+        <div class="kpi"><strong>Volumes</strong>
+          Prism: Vcross-section × length &nbsp;·&nbsp; Cylinder: πr²h<br>
+          Cone: ⅓πr²h &nbsp;·&nbsp; Sphere: ⁴⁄₃πr³ &nbsp;·&nbsp; Pyramid: ⅓×base area×h
+        </div>
+        <div class="kpi"><strong>Surface Areas</strong>
+          Cylinder: 2πrh + 2πr² (curved + 2 ends)<br>
+          Cone: πrl + πr² (curved + base) where l = slant height<br>
+          Sphere: 4πr²
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRIGONOMETRY -->
+  <div class="acc" id="a-trig">
+    <div class="acc-hdr" onclick="tog('trig')"><span class="uchip u-trig">E6</span><span class="aname">Trigonometry</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-trig">
+      <div class="kpg">
+        <div class="kpi"><strong>SOH CAH TOA (right-angled triangles)</strong>
+          sin θ = O/H &nbsp;·&nbsp; cos θ = A/H &nbsp;·&nbsp; tan θ = O/A<br>
+          To find angle: use inverse (sin⁻¹, cos⁻¹, tan⁻¹)
+        </div>
+        <div class="kpi"><strong>Exact Values (Paper 2 — no calculator!)</strong>
+          sin 30° = ½ &nbsp;·&nbsp; cos 30° = √3/2 &nbsp;·&nbsp; tan 30° = 1/√3<br>
+          sin 45° = √2/2 &nbsp;·&nbsp; cos 45° = √2/2 &nbsp;·&nbsp; tan 45° = 1<br>
+          sin 60° = √3/2 &nbsp;·&nbsp; cos 60° = ½ &nbsp;·&nbsp; tan 60° = √3<br>
+          sin 0° = 0 &nbsp;·&nbsp; sin 90° = 1 &nbsp;·&nbsp; cos 0° = 1 &nbsp;·&nbsp; cos 90° = 0
+        </div>
+        <div class="kpi"><strong>Sine Rule (non-right-angled)</strong>
+          <span class="f">a/sinA = b/sinB = c/sinC</span><br>
+          Use when: given 2 sides + 1 opposite angle, or 2 angles + 1 side.
+        </div>
+        <div class="kpi"><strong>Cosine Rule (non-right-angled)</strong>
+          <span class="f">a² = b² + c² − 2bc cosA</span><br>
+          To find angle: <span class="f">cosA = (b²+c²−a²) / 2bc</span><br>
+          Use when: given 3 sides, or 2 sides + included angle.
+        </div>
+        <div class="kpi"><strong>Area of triangle</strong>
+          <span class="f">Area = ½ab sinC</span><br>
+          Use when you know 2 sides and the included angle.
+        </div>
+        <div class="kpi"><strong>3D Pythagoras &amp; Trigonometry</strong>
+          Find diagonal of a cuboid: first find diagonal of the base using Pythagoras, then use that as base for the 3D triangle.<br>
+          Always draw 2D triangles extracted from the 3D shape.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VECTORS -->
+  <div class="acc" id="a-vec">
+    <div class="acc-hdr" onclick="tog('vec')"><span class="uchip u-vec">E7</span><span class="aname">Vectors</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-vec">
+      <div class="kpg">
+        <div class="kpi"><strong>Column vector notation</strong>
+          Write as <span class="f">(a)</span> over <span class="f">(b)</span> — a = horizontal, b = vertical (+ = right/up, − = left/down).
+        </div>
+        <div class="kpi"><strong>Magnitude (length)</strong>
+          <span class="f">|v| = √(a² + b²)</span> for vector (a, b).
+        </div>
+        <div class="kpi"><strong>Adding &amp; Subtracting</strong>
+          Add components separately. AB + BC = AC (triangle law).<br>
+          To reverse a vector: negate it. BA = −AB.
+        </div>
+        <div class="kpi"><strong>Vector Geometry Proofs</strong>
+          Express paths as combinations of known vectors.<br>
+          To prove 3 points are collinear: show the vector between them is a scalar multiple of another vector.<br>
+          To find ratios: use the position vector method.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSFORMATIONS & MATRICES -->
+  <div class="acc" id="a-trans">
+    <div class="acc-hdr" onclick="tog('trans')"><span class="uchip u-trans">E8</span><span class="aname">Transformations &amp; Matrices</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-trans">
+      <div class="kpg">
+        <div class="kpi"><strong>Reflection</strong>
+          Describe: mirror line equation (e.g. y = x, x = 2, y = −x).<br>
+          Key lines: y = x swaps coordinates; y = −x negates and swaps.
+        </div>
+        <div class="kpi"><strong>Rotation</strong>
+          Describe: centre of rotation, angle (clockwise or anticlockwise).<br>
+          90° anticlockwise: (x,y) → (−y,x). 180°: (x,y) → (−x,−y).
+        </div>
+        <div class="kpi"><strong>Translation</strong>
+          Described by a vector. Add the vector to each coordinate. No stretching or rotation.
+        </div>
+        <div class="kpi"><strong>Enlargement</strong>
+          Describe: centre and scale factor (SF). SF &gt; 1: larger. 0 &lt; SF &lt; 1: smaller. Negative SF: enlargement + rotation through 180°.
+        </div>
+        <div class="kpi"><strong>Matrices for Transformations</strong>
+          Identity: I = [1 0 / 0 1]. Multiply matrix by coordinate column vector.<br>
+          Reflection in y=x: [0 1 / 1 0]. Rotation 90° CCW: [0 −1 / 1 0].
+        </div>
+        <div class="kpi"><strong>Matrix multiplication</strong>
+          (row × column): 2×2 by 2×2 gives 2×2. Not commutative (AB ≠ BA).<br>
+          Inverse of [a b / c d]: <span class="f">(1/det)[d −b / −c a]</span> where det = ad−bc.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBABILITY -->
+  <div class="acc" id="a-prob">
+    <div class="acc-hdr" onclick="tog('prob')"><span class="uchip u-prob">E9</span><span class="aname">Probability</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-prob">
+      <div class="kpg">
+        <div class="kpi"><strong>Basic probability</strong>
+          P(event) = favourable outcomes / total outcomes. Always between 0 and 1.<br>
+          P(A') = 1 − P(A) (complement).
+        </div>
+        <div class="kpi"><strong>Combined probability</strong>
+          P(A or B) = P(A) + P(B) − P(A and B) [addition rule]<br>
+          P(A and B) = P(A) × P(B) [if independent]<br>
+          P(A and B) = P(A) × P(B|A) [if dependent / without replacement]
+        </div>
+        <div class="kpi"><strong>Tree diagrams</strong>
+          List all outcomes on branches. Multiply along branches (AND). Add outcomes at the end (OR).<br>
+          Without replacement: second-event probabilities change.
+        </div>
+        <div class="kpi"><strong>Venn diagrams</strong>
+          A ∪ B = A or B (union). A ∩ B = A and B (intersection). A' = not A.<br>
+          P(A|B) = P(A ∩ B) / P(B) [conditional probability]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="acc" id="a-stat">
+    <div class="acc-hdr" onclick="tog('stat')"><span class="uchip u-stat">E10</span><span class="aname">Statistics</span><span class="achev">▾</span></div>
+    <div class="abody" id="b-stat">
+      <div class="kpg">
+        <div class="kpi"><strong>Mean from a frequency table</strong>
+          <span class="f">x̄ = Σ(f×x) / Σf</span><br>
+          For grouped data: use the midpoint of each class as x.
+        </div>
+        <div class="kpi"><strong>Cumulative frequency</strong>
+          Plot cumulative frequency against upper class boundary.<br>
+          Median = value at n/2. LQ = n/4. UQ = 3n/4.<br>
+          IQR = UQ − LQ. Shows spread of middle 50%.
+        </div>
+        <div class="kpi"><strong>Histograms (unequal class widths)</strong>
+          y-axis = Frequency density = frequency / class width.<br>
+          Area of bar = frequency (NOT height).<br>
+          To find frequency: freq = freq density × class width.
+        </div>
+        <div class="kpi"><strong>Scatter diagrams</strong>
+          Positive correlation: both increase together.<br>
+          Negative: one increases as other decreases.<br>
+          Line of best fit: drawn through the mean point (x̄, ȳ).<br>
+          No correlation = no linear relationship.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FORMULAE REFERENCE ══════ -->
+<div id="tab-fm" class="panel">
+  <div class="stitle">Formula Reference</div>
+  <div class="ssub">Key formulas to memorise — filter by topic · ★ = NOT on formula sheet</div>
+  <div class="sw"><span class="si">🔍</span><input type="text" id="fi" placeholder="Search formulas…" oninput="rf()"></div>
+  <div class="chips">
+    <button class="chip on" onclick="fc2('all',this)">All</button>
+    <button class="chip" onclick="fc2('num',this)">Number</button>
+    <button class="chip" onclick="fc2('alg',this)">Algebra</button>
+    <button class="chip" onclick="fc2('geo',this)">Geometry</button>
+    <button class="chip" onclick="fc2('trig',this)">Trig</button>
+    <button class="chip" onclick="fc2('stat',this)">Stats</button>
+  </div>
+  <div class="gcnt" id="fco"></div>
+  <div class="fref-grid" id="fgrid"></div>
+</div>
+
+<!-- ══════ FLASHCARDS ══════ -->
+<div id="tab-fc" class="panel">
+  <div class="stitle">Flashcards</div>
+  <div class="ssub">Key formulas and methods — tap to flip</div>
+  <div class="drow">
+    <button class="dbtn on" onclick="ld('num',this)">Number</button>
+    <button class="dbtn" onclick="ld('alg',this)">Algebra</button>
+    <button class="dbtn" onclick="ld('geo',this)">Geometry &amp; Trig</button>
+    <button class="dbtn" onclick="ld('stat',this)">Stats &amp; Prob</button>
+  </div>
+  <div class="fca">
+    <div class="fcn">Card <span id="fcc">1</span> of <span id="fctot">1</span></div>
+    <div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+    <div class="fcs" onclick="fl()">
+      <div class="fci" id="fci">
+        <div class="fcf fcfr">
+          <div class="fch">Tap to reveal</div>
+          <div class="fcq" id="fcq">—</div>
+          <div class="fct2" id="fct2"></div>
+        </div>
+        <div class="fcf fcbk">
+          <div class="fcat" id="fat">—</div>
+          <div class="fcab" id="fab">—</div>
+          <div class="fcae" id="fae">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="fnav">
+      <button class="fb" id="fp" onclick="prev()">← Prev</button>
+      <button class="fb sh" onclick="shuf()">⇄ Shuffle</button>
+      <button class="fb" id="fn" onclick="nxt()">Next →</button>
+    </div>
+    <div class="cr">
+      <button class="cb ca" onclick="nxt()">✗ Again</button>
+      <button class="cb co" onclick="nxt()">~ Almost</button>
+      <button class="cb cg" onclick="nxt()">✓ Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PRACTICE ══════ -->
+<div id="tab-pr" class="panel">
+  <div class="stitle">Practice Questions</div>
+  <div class="ssub">Worked step-by-step solutions · <span class="nc-badge">P2</span> = non-calculator &nbsp; <span class="c-badge">P4</span> = calculator</div>
+  <div class="ptabs">
+    <button class="ptb on" onclick="spt('nc',this)">Non-Calc (P2)</button>
+    <button class="ptb" onclick="spt('alg',this)">Algebra</button>
+    <button class="ptb" onclick="spt('geo',this)">Geometry &amp; Trig</button>
+    <button class="ptb" onclick="spt('stat',this)">Stats &amp; Prob</button>
+  </div>
+
+  <!-- NON-CALCULATOR -->
+  <div class="pp on" id="pp-nc">
+    <div class="qb"><div class="qh"><span class="qn">Indices &amp; Standard Form <span class="nc-badge">P2</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext"><strong>(a)</strong> Evaluate 64^(2/3) &nbsp;&nbsp; [2]<br><br><strong>(b)</strong> Write (3.2 × 10⁴) × (1.5 × 10⁻²) in standard form. &nbsp;&nbsp; [2]<br><br><strong>(c)</strong> Simplify (2x³y⁻²)³ &nbsp;&nbsp; [2]</div>
+        <div class="al" style="min-height:70px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a)</span>64^(2/3) = (64^(1/3))² = 4² = <strong>16</strong></div>
+          <div class="sol-step"><span class="sl">Part (b)</span>(3.2 × 1.5) × 10^(4 + (−2)) = 4.8 × 10² = <strong>4.8 × 10²</strong></div>
+          <div class="sol-step"><span class="sl">Part (c)</span>(2x³y⁻²)³ = 2³ × x^(3×3) × y^(−2×3) = 8x⁹y⁻⁶ = <strong>8x⁹/y⁶</strong></div>
+          <div class="sol-ans"><strong>Answers:</strong> (a) 16 &nbsp;·&nbsp; (b) 4.8 × 10² &nbsp;·&nbsp; (c) 8x⁹y⁻⁶</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Recurring Decimal <span class="nc-badge">P2</span></span><span class="qm">3 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">Show that 0.̄3̄6̄ = 4/11. [3]</div>
+        <div class="al"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Step 1: Set up</span>Let x = 0.363636...</div>
+          <div class="sol-step"><span class="sl">Step 2: Multiply to shift the recurring part</span>100x = 36.363636...</div>
+          <div class="sol-step"><span class="sl">Step 3: Subtract</span>100x − x = 36.363636... − 0.363636...<br>99x = 36</div>
+          <div class="sol-step"><span class="sl">Step 4: Solve and simplify</span>x = 36/99 = 4/11 ✓</div>
+          <div class="sol-ans"><strong>Key:</strong> "Show that" means you MUST show all steps — the answer is given to you.</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Factorising &amp; Solving <span class="nc-badge">P2</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext"><strong>(a)</strong> Factorise completely: 3x² − 12 &nbsp;&nbsp; [2]<br><br><strong>(b)</strong> Solve: x² + 3x − 10 = 0 &nbsp;&nbsp; [2]<br><br><strong>(c)</strong> Solve: 2x² + 5x − 3 = 0 using the quadratic formula. Give your answers correct to 2 d.p. &nbsp;&nbsp; [3]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a)</span>Take out common factor: 3(x² − 4) = 3(x + 2)(x − 2) — difference of two squares.</div>
+          <div class="sol-step"><span class="sl">Part (b)</span>Find two numbers that multiply to −10 and add to 3: those are +5 and −2.<br>(x + 5)(x − 2) = 0 → x = −5 or x = 2</div>
+          <div class="sol-step"><span class="sl">Part (c) — Quadratic formula</span>a = 2, b = 5, c = −3<br>x = (−5 ± √(25 − 4×2×(−3))) / (2×2)<br>x = (−5 ± √(25 + 24)) / 4<br>x = (−5 ± √49) / 4 = (−5 ± 7) / 4</div>
+          <div class="sol-ans"><strong>x = (−5 + 7)/4 = 0.5 &nbsp; or &nbsp; x = (−5 − 7)/4 = −3</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Upper &amp; Lower Bounds <span class="nc-badge">P2</span></span><span class="qm">4 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">A rectangle has length l = 8.4 cm and width w = 3.7 cm, both measured to 1 decimal place. Find the upper bound of the area of the rectangle. [3]</div>
+        <div class="al"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Step 1: Find upper bounds of each measurement</span>l: measured to 1 d.p. → upper bound = 8.45 cm<br>w: measured to 1 d.p. → upper bound = 3.75 cm</div>
+          <div class="sol-step"><span class="sl">Step 2: Calculate upper bound of area</span>Upper bound of area = 8.45 × 3.75</div>
+          <div class="sol-ans"><strong>Upper bound = 31.6875 cm²</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALGEBRA -->
+  <div class="pp" id="pp-alg">
+    <div class="qb"><div class="qh"><span class="qn">Simultaneous Equations (linear + quadratic) <span class="nc-badge">P2</span></span><span class="qm">6 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">Solve simultaneously: &nbsp; y = 2x − 1 &nbsp; and &nbsp; x² + y² = 10 [6]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Step 1: Substitute the linear equation into the quadratic</span>x² + (2x − 1)² = 10</div>
+          <div class="sol-step"><span class="sl">Step 2: Expand and simplify</span>x² + 4x² − 4x + 1 = 10<br>5x² − 4x − 9 = 0</div>
+          <div class="sol-step"><span class="sl">Step 3: Factorise</span>(5x − 9)(x + 1) = 0<br>x = 9/5 = 1.8 &nbsp; or &nbsp; x = −1</div>
+          <div class="sol-step"><span class="sl">Step 4: Find corresponding y values</span>When x = 1.8: y = 2(1.8) − 1 = 2.6<br>When x = −1: y = 2(−1) − 1 = −3</div>
+          <div class="sol-ans"><strong>(x, y) = (1.8, 2.6) &nbsp; or &nbsp; (−1, −3)</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Functions — Composite &amp; Inverse <span class="c-badge">P4</span></span><span class="qm">6 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">f(x) = 3x + 1 &nbsp;&nbsp; g(x) = x² − 2<br><br><strong>(a)</strong> Find fg(x) and simplify. &nbsp;&nbsp; [2]<br><strong>(b)</strong> Find f⁻¹(x). &nbsp;&nbsp; [2]<br><strong>(c)</strong> Find the domain and range of g(x) when the domain is {−2, 0, 3}. &nbsp;&nbsp; [2]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a) — Composite function</span>fg(x) = f(g(x)) — apply g first, then f<br>fg(x) = f(x² − 2) = 3(x² − 2) + 1 = 3x² − 6 + 1 = 3x² − 5</div>
+          <div class="sol-step"><span class="sl">Part (b) — Inverse function</span>Let y = 3x + 1 → swap x and y → x = 3y + 1<br>Rearrange: 3y = x − 1 → y = (x − 1)/3<br>So f⁻¹(x) = (x − 1)/3</div>
+          <div class="sol-step"><span class="sl">Part (c) — Domain and range</span>Domain (given) = {−2, 0, 3}<br>Substitute into g(x) = x² − 2:<br>g(−2) = 4 − 2 = 2 &nbsp;·&nbsp; g(0) = −2 &nbsp;·&nbsp; g(3) = 9 − 2 = 7<br>Range = {−2, 2, 7}</div>
+          <div class="sol-ans"><strong>(a)</strong> fg(x) = 3x² − 5 &nbsp; <strong>(b)</strong> f⁻¹(x) = (x−1)/3 &nbsp; <strong>(c)</strong> Range = {−2, 2, 7}</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Differentiation <span class="c-badge">P4</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">y = x³ − 6x² + 9x + 2<br><br><strong>(a)</strong> Find dy/dx. &nbsp;&nbsp; [2]<br><strong>(b)</strong> Find the coordinates of the turning points. &nbsp;&nbsp; [3]<br><strong>(c)</strong> Find the gradient of the curve at x = 4. &nbsp;&nbsp; [1]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a) — Differentiate</span>dy/dx = 3x² − 12x + 9</div>
+          <div class="sol-step"><span class="sl">Part (b) — Turning points: set dy/dx = 0</span>3x² − 12x + 9 = 0 → x² − 4x + 3 = 0 → (x−1)(x−3) = 0<br>x = 1 or x = 3<br>y(1) = 1 − 6 + 9 + 2 = 6 → (1, 6)<br>y(3) = 27 − 54 + 27 + 2 = 2 → (3, 2)</div>
+          <div class="sol-step"><span class="sl">Part (c) — Gradient at x = 4</span>dy/dx = 3(16) − 12(4) + 9 = 48 − 48 + 9 = 9</div>
+          <div class="sol-ans"><strong>(a)</strong> 3x² − 12x + 9 &nbsp; <strong>(b)</strong> (1, 6) and (3, 2) &nbsp; <strong>(c)</strong> gradient = 9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEOMETRY & TRIG -->
+  <div class="pp" id="pp-geo">
+    <div class="qb"><div class="qh"><span class="qn">Circle Theorem Proof <span class="c-badge">P4</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">A, B, C and D are points on a circle. AC is a diameter. Angle ABD = 34° and angle DBC = 29°.<br>Find angle ADC. Give a reason for each step of your working. [5]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Step 1</span>Angle ABC = 34° + 29° = 63°</div>
+          <div class="sol-step"><span class="sl">Step 2</span>Since AC is a diameter, angle ADC + angle ABC = 180°<br><em>Reason: Opposite angles of a cyclic quadrilateral add to 180°</em></div>
+          <div class="sol-step"><span class="sl">Step 3</span>Angle ADC = 180° − 63° = 117°</div>
+          <div class="sol-ans"><strong>Angle ADC = 117°</strong><br>Always state the theorem name and why it applies.</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Sine &amp; Cosine Rule <span class="c-badge">P4</span></span><span class="qm">6 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">Triangle PQR has PQ = 8 cm, PR = 11 cm, and angle QPR = 48°.<br><br><strong>(a)</strong> Calculate QR. &nbsp;&nbsp; [3]<br><strong>(b)</strong> Calculate angle PQR. &nbsp;&nbsp; [3]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a) — Cosine rule (2 sides + included angle)</span>QR² = PQ² + PR² − 2(PQ)(PR)cos(QPR)<br>QR² = 64 + 121 − 2(8)(11)cos(48°)<br>QR² = 185 − 176 × 0.6691...<br>QR² = 185 − 117.77 = 67.23<br>QR = √67.23 ≈ 8.20 cm</div>
+          <div class="sol-step"><span class="sl">Part (b) — Sine rule</span>sinPQR / PR = sinQPR / QR<br>sinPQR / 11 = sin(48°) / 8.20<br>sinPQR = 11 × sin(48°) / 8.20 = 0.9952<br>Angle PQR = sin⁻¹(0.9952) ≈ 84.8°</div>
+          <div class="sol-ans"><strong>(a)</strong> QR ≈ 8.20 cm &nbsp; <strong>(b)</strong> Angle PQR ≈ 84.8°</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Vectors — Geometry Proof <span class="c-badge">P4</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">OA = a, OB = b. M is the midpoint of AB. P lies on OM such that OP:PM = 2:1.<br><strong>(a)</strong> Find OM in terms of a and b. [2]<br><strong>(b)</strong> Find OP in terms of a and b. [2]<br><strong>(c)</strong> Given that OQ = ⅓a + ⅔b, determine whether P and Q are the same point. [1]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a) — Find OM</span>AB = AO + OB = −a + b = b − a<br>OM = OA + AM = a + ½(b − a) = a + ½b − ½a = ½a + ½b</div>
+          <div class="sol-step"><span class="sl">Part (b) — Find OP</span>OP:PM = 2:1, so OP = ⅔ × OM<br>OP = ⅔(½a + ½b) = ⅓a + ⅓b</div>
+          <div class="sol-step"><span class="sl">Part (c) — Compare with OQ</span>OQ = ⅓a + ⅔b. OP = ⅓a + ⅓b.<br>These are different (the b-component differs), so P and Q are NOT the same point.</div>
+          <div class="sol-ans"><strong>(a)</strong> OM = ½a + ½b &nbsp; <strong>(b)</strong> OP = ⅓a + ⅓b &nbsp; <strong>(c)</strong> P ≠ Q</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTICS & PROBABILITY -->
+  <div class="pp" id="pp-stat">
+    <div class="qb"><div class="qh"><span class="qn">Mean from Frequency Table <span class="c-badge">P4</span></span><span class="qm">4 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">
+          <table style="font-size:.82rem;border-collapse:collapse;width:100%">
+            <tr><th style="background:var(--navy);color:#fff;padding:5px 10px;">Score (x)</th><th style="background:var(--navy);color:#fff;padding:5px 10px;">Frequency (f)</th></tr>
+            <tr><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">10</td><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">3</td></tr>
+            <tr><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">15</td><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">7</td></tr>
+            <tr><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">20</td><td style="padding:4px 10px;border-bottom:1px solid var(--bdr);">12</td></tr>
+            <tr><td style="padding:4px 10px;">25</td><td style="padding:4px 10px;">8</td></tr>
+          </table>
+          <br>Calculate the mean score.
+        </div>
+        <div class="al"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Step 1: Calculate f × x for each row</span>10 × 3 = 30 &nbsp;·&nbsp; 15 × 7 = 105 &nbsp;·&nbsp; 20 × 12 = 240 &nbsp;·&nbsp; 25 × 8 = 200</div>
+          <div class="sol-step"><span class="sl">Step 2: Sum of f×x and sum of f</span>Σ(fx) = 30 + 105 + 240 + 200 = 575<br>Σf = 3 + 7 + 12 + 8 = 30</div>
+          <div class="sol-step"><span class="sl">Step 3: Mean = Σ(fx) / Σf</span>Mean = 575 / 30</div>
+          <div class="sol-ans"><strong>Mean = 19.2</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Tree Diagram — Without Replacement <span class="c-badge">P4</span></span><span class="qm">5 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">A bag contains 4 red and 6 blue counters. Two counters are taken out without replacement.<br><br><strong>(a)</strong> Find P(both red). &nbsp;&nbsp; [2]<br><strong>(b)</strong> Find P(one of each colour). &nbsp;&nbsp; [3]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Part (a) — P(both red)</span>P(1st red) = 4/10 = 2/5<br>P(2nd red | 1st red) = 3/9 = 1/3 &nbsp;[only 3 red left from 9 total]<br>P(RR) = 2/5 × 1/3 = 2/15</div>
+          <div class="sol-step"><span class="sl">Part (b) — P(one of each colour)</span>P(RB) = 4/10 × 6/9 = 24/90 = 4/15<br>P(BR) = 6/10 × 4/9 = 24/90 = 4/15<br>P(one of each) = 4/15 + 4/15 = 8/15</div>
+          <div class="sol-ans"><strong>(a)</strong> 2/15 &nbsp; <strong>(b)</strong> 8/15</div>
+        </div>
+      </div>
+    </div>
+    <div class="qb"><div class="qh"><span class="qn">Histogram — Unequal Class Widths <span class="c-badge">P4</span></span><span class="qm">4 marks</span></div>
+      <div class="qbd">
+        <div class="qtext">A histogram has bars at:<br>0 ≤ t &lt; 10: frequency density = 1.5<br>10 ≤ t &lt; 20: frequency density = 3.4<br>20 ≤ t &lt; 30: frequency density = 2.8<br>30 ≤ t &lt; 50: frequency density = 0.9<br><br>Find the total frequency. [4]</div>
+        <div class="al" style="min-height:80px"> </div>
+        <button class="solbtn" onclick="ts(this)">Show worked solution</button>
+        <div class="solbox">
+          <div class="sol-step"><span class="sl">Key rule: Frequency = Frequency density × Class width</span></div>
+          <div class="sol-step"><span class="sl">Calculate each frequency</span>0–10: 1.5 × 10 = 15<br>10–20: 3.4 × 10 = 34<br>20–30: 2.8 × 10 = 28<br>30–50: 0.9 × 20 = 18 &nbsp;(class width = 20!)</div>
+          <div class="sol-ans"><strong>Total frequency = 15 + 34 + 28 + 18 = 95</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-bar" style="position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:2px solid var(--red);padding:6px 16px;display:flex;align-items:center;justify-content:space-between;z-index:50;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <img id="flogo" alt="SAIS" style="height:22px;width:auto;border-radius:2px;opacity:.9;">
+    <span style="font-family:'Poppins',sans-serif;font-size:.68rem;color:rgba(255,255,255,.6);font-weight:600;">Santo António International School</span>
+  </div>
+  <span style="font-family:'Poppins',sans-serif;font-size:.65rem;color:rgba(255,255,255,.4);">Maths 0580 Extended · A5</span>
+</div>
+
+<script>
+const LOGO = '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';
+document.getElementById('logo').src = 'data:image/jpeg;base64,' + LOGO;
+document.getElementById('flogo').src = 'data:image/jpeg;base64,' + LOGO;
+
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+function tog(id){const b=document.getElementById('b-'+id);const c=document.getElementById('a-'+id);const o=b.classList.contains('open');b.classList.toggle('open',!o);c.classList.toggle('open',!o);}
+function spt(id,btn){document.querySelectorAll('.pp').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.ptb').forEach(b=>b.classList.remove('on'));document.getElementById('pp-'+id).classList.add('on');btn.classList.add('on');}
+function ts(btn){const b=btn.nextElementSibling;const v=b.classList.contains('show');b.classList.toggle('show',!v);btn.textContent=v?'Show worked solution':'Hide solution';}
+
+// ── FORMULA REFERENCE ──
+const formulas=[
+  {n:'Compound Interest',c:'num',f:'A = P(1 + r/100)ⁿ',note:'★ NOT on formula sheet. P = principal, r = annual rate %, n = number of years. Use (1 − r/100)ⁿ for depreciation.'},
+  {n:'Upper/Lower Bounds',c:'num',f:'If x is rounded to d.p.: bounds = x ± 0.5 × (last place value)',note:'For calculations: max result uses max numerator ÷ min denominator; min result reverses this.'},
+  {n:'Percentage Change',c:'num',f:'% change = (change / original) × 100',note:'★ NOT on formula sheet. Reverse percentage: original = value ÷ (1 ± r/100)'},
+  {n:'Direct Proportion',c:'num',f:'y = kx &nbsp; (find k by substituting known values)',note:'★ Variants: y = kx², y = k√x, y = k/x (inverse). Same method — find k first.'},
+  {n:'Speed / Distance / Time',c:'num',f:'speed = distance / time &nbsp;·&nbsp; d = s × t &nbsp;·&nbsp; t = d / s',note:'★ NOT on formula sheet. Convert units before calculating (e.g. km/h to m/s: ÷ 3.6)'},
+  {n:'Quadratic Formula',c:'alg',f:'x = (−b ± √(b² − 4ac)) / 2a',note:'✓ ON formula sheet. Use when factorising is not possible or asked to give decimal answers.'},
+  {n:'Nth Term (Linear)',c:'alg',f:'aₙ = a + (n − 1)d',note:'★ NOT on formula sheet. a = first term, d = common difference. Or find from: first term + (n−1) × difference.'},
+  {n:'Completing the Square',c:'alg',f:'x² + bx = (x + b/2)² − (b/2)²',note:'★ Used to find turning points, solve quadratics, and rewrite in vertex form y = (x+p)² + q.'},
+  {n:'Differentiation',c:'alg',f:'y = axⁿ → dy/dx = naxⁿ⁻¹',note:'★ NOT on formula sheet for IGCSE. Turning point: set dy/dx = 0. Gradient at x: substitute x into dy/dx.'},
+  {n:'Composite Function',c:'alg',f:'fg(x) = f(g(x)) — apply g first, then f',note:'★ Order matters. fg ≠ gf in general.'},
+  {n:'Inverse Function',c:'alg',f:'Let y = f(x), swap x and y, rearrange for y → this is f⁻¹(x)',note:'★ The graph of f⁻¹(x) is a reflection of f(x) in the line y = x.'},
+  {n:'Gradient of a Line',c:'geo',f:'m = (y₂ − y₁) / (x₂ − x₁)',note:'★ NOT on formula sheet. Perpendicular gradient: m₂ = −1/m₁.'},
+  {n:'Length of a Line Segment',c:'geo',f:'d = √((x₂ − x₁)² + (y₂ − y₁)²)',note:'★ NOT on formula sheet. Derived from Pythagoras.'},
+  {n:'Interior Angle of Regular Polygon',c:'geo',f:'interior angle = (n − 2) × 180 / n',note:'★ NOT on formula sheet. Exterior angle = 360 / n. Interior + exterior = 180°.'},
+  {n:'Area of Triangle (½bh)',c:'geo',f:'A = ½ × base × height',note:'Height must be perpendicular to the base.'},
+  {n:'Area of Trapezium',c:'geo',f:'A = ½(a + b)h',note:'a and b are the parallel sides; h is the perpendicular height between them.'},
+  {n:'Circumference / Area of Circle',c:'geo',f:'C = 2πr &nbsp;·&nbsp; A = πr²',note:'★ NOT on formula sheet for perimeter/area. Know these from memory.'},
+  {n:'Arc Length and Sector Area',c:'geo',f:'Arc L = (θ/360) × 2πr &nbsp;·&nbsp; Sector A = (θ/360) × πr²',note:'★ NOT on formula sheet. θ is in degrees.'},
+  {n:'Volume of Cylinder / Prism',c:'geo',f:'V = πr²h &nbsp;·&nbsp; V = Acr-section × length',note:'Surface area of cylinder: 2πrh + 2πr² (curved + two ends).'},
+  {n:'Volume of Cone / Sphere',c:'geo',f:'Cone: V = ⅓πr²h &nbsp;·&nbsp; Sphere: V = (4/3)πr³',note:'✓ ON formula sheet. Surface area of sphere = 4πr² (on sheet). Cone curved: πrl where l = slant height.'},
+  {n:'SOH CAH TOA',c:'trig',f:'sinθ = O/H &nbsp;·&nbsp; cosθ = A/H &nbsp;·&nbsp; tanθ = O/A',note:'★ NOT on formula sheet. Right-angled triangles only. Use sin⁻¹ etc. to find angles.'},
+  {n:'Sine Rule',c:'trig',f:'a/sinA = b/sinB = c/sinC',note:'✓ ON formula sheet. Use when: 2 sides + 1 opposite angle, OR 2 angles + 1 side.'},
+  {n:'Cosine Rule',c:'trig',f:'a² = b² + c² − 2bc cosA &nbsp;·&nbsp; cosA = (b²+c²−a²)/2bc',note:'✓ ON formula sheet. Use when: 3 sides known, OR 2 sides + included angle.'},
+  {n:'Area of Triangle (½ab sinC)',c:'trig',f:'A = ½ab sinC',note:'✓ ON formula sheet. Use when 2 sides and the included angle are known.'},
+  {n:'Exact Trig Values',c:'trig',f:'sin30=½ cos30=√3/2 tan30=1/√3\nsin45=√2/2 cos45=√2/2 tan45=1\nsin60=√3/2 cos60=½ tan60=√3',note:'★ Must be memorised for Paper 2. Derive using equilateral triangle and isoceles right triangle.'},
+  {n:'Magnitude of a Vector',c:'geo',f:'|v| = √(a² + b²) for vector (a, b)',note:'★ NOT on formula sheet. Also called the modulus or length of the vector.'},
+  {n:'Mean from Frequency Table',c:'stat',f:'x̄ = Σ(f × x) / Σf',note:'★ NOT on formula sheet. For grouped data: use class midpoint as x value.'},
+  {n:'Frequency Density (Histogram)',c:'stat',f:'Frequency density = Frequency / Class width',note:'★ y-axis of histogram. Area of bar = frequency (NOT height). Used for unequal class widths.'},
+  {n:'Cumulative Frequency Quartiles',c:'stat',f:'Median at n/2 &nbsp;·&nbsp; LQ at n/4 &nbsp;·&nbsp; UQ at 3n/4 &nbsp;·&nbsp; IQR = UQ − LQ',note:'★ Plot cumulative frequency against UPPER class boundary.'},
+  {n:'Combined Probability',c:'stat',f:'P(A and B) = P(A) × P(B|A)\nP(A or B) = P(A) + P(B) − P(A and B)',note:'★ For independent events: P(A and B) = P(A) × P(B). Without replacement: probabilities change.'},
+  {n:'Conditional Probability',c:'stat',f:'P(A|B) = P(A ∩ B) / P(B)',note:'★ Read as "probability of A given B has occurred." Use Venn diagrams to find numerator and denominator.'},
+];
+
+let curFCat='all';
+function fc2(cat,el){curFCat=cat;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');rf();}
+function rf(){const q=document.getElementById('fi').value.toLowerCase();const g=document.getElementById('fgrid');g.innerHTML='';let n=0;formulas.forEach(item=>{if((curFCat==='all'||item.c===curFCat)&&(item.n.toLowerCase().includes(q)||item.f.toLowerCase().includes(q)||item.note.toLowerCase().includes(q))){n++;g.innerHTML+=`<div class="fref-card show"><div class="fref-name">${item.n} <span class="pill p-${item.c==='num'?'num':item.c==='alg'?'alg':item.c==='trig'?'trig':'stat'}">${item.c==='num'?'Number':item.c==='alg'?'Algebra':item.c==='trig'?'Trig':item.c==='stat'?'Stats':'Geometry'}</span></div><span class="fref-formula">${item.f}</span><div class="fref-note">${item.note}</div></div>`;}});document.getElementById('fco').textContent=`Showing ${n} of ${formulas.length} formulas`;}
+rf();
+
+// ── FLASHCARD DECKS ──
+const decks={
+  num:[
+    {q:'State the SIX laws of indices',a:'aᵐ × aⁿ = aᵐ⁺ⁿ\naᵐ ÷ aⁿ = aᵐ⁻ⁿ\n(aᵐ)ⁿ = aᵐⁿ\na⁰ = 1\na⁻ⁿ = 1/aⁿ\na^(m/n) = (ⁿ√a)ᵐ',e:'e.g. 8^(2/3) = (³√8)² = 2² = 4',s:'Number · Indices'},
+    {q:'Write 47,200 and 0.00035 in standard form',a:'47,200 = 4.72 × 10⁴\n0.00035 = 3.5 × 10⁻⁴',e:'A × 10ⁿ where 1 ≤ A < 10. Count places the decimal moves.',s:'Number · Standard Form'},
+    {q:'Formula for compound interest (not on sheet)',a:'A = P(1 + r/100)ⁿ\nwhere P = principal, r = rate %, n = years\nDepreciation: A = P(1 − r/100)ⁿ',e:'Always raise the bracket to the power n, not just multiply.',s:'Number · Percentages'},
+    {q:'Convert 0.̄1̄8̄ to a fraction',a:'Let x = 0.181818...\n100x = 18.181818...\n99x = 18\nx = 18/99 = 2/11',e:'Multiply by 10ⁿ where n = number of recurring digits. Then subtract.',s:'Number · Recurring Decimals'},
+    {q:'A length is 12.4 cm to 1 d.p. State upper and lower bounds.',a:'Lower bound = 12.35 cm\nUpper bound = 12.45 cm',e:'Bounds are ± half the degree of accuracy.',s:'Number · Bounds'},
+    {q:'y is inversely proportional to x². When x = 3, y = 4. Find y when x = 6.',a:'y ∝ 1/x² → y = k/x²\nk = y × x² = 4 × 9 = 36\nWhen x = 6: y = 36/36 = 1',e:'Find k first, then use it. Extended proportions work the same way.',s:'Number · Proportion'},
+  ],
+  alg:[
+    {q:'Factorise x² + 7x + 12',a:'Find two numbers that multiply to 12 and add to 7: +3 and +4\n(x + 3)(x + 4)',e:'Always check by expanding back. Works when a = 1.',s:'Algebra · Factorising'},
+    {q:'Factorise 4x² − 9',a:'Difference of two squares: a² − b² = (a+b)(a−b)\n= (2x + 3)(2x − 3)',e:'Spot it: two perfect squares with a minus sign between them.',s:'Algebra · Difference of Squares'},
+    {q:'Solve 2x² − 5x − 3 = 0 using the formula',a:'a=2, b=−5, c=−3\nx = (5 ± √(25 + 24)) / 4 = (5 ± 7) / 4\nx = 3 or x = −½',e:'b² − 4ac is called the discriminant. If < 0, no real solutions.',s:'Algebra · Quadratic Formula'},
+    {q:'Find f⁻¹(x) where f(x) = 4x − 7',a:'Let y = 4x − 7\nSwap: x = 4y − 7\nRearrange: 4y = x + 7\nf⁻¹(x) = (x + 7) / 4',e:'Check: f(f⁻¹(x)) = x always.',s:'Algebra · Inverse Functions'},
+    {q:'f(x) = 2x + 1, g(x) = x². Find gf(3).',a:'Apply f first: f(3) = 2(3) + 1 = 7\nThen g: g(7) = 7² = 49',e:'gf means apply f FIRST, then g. Order matters!',s:'Algebra · Composite Functions'},
+    {q:'Find the nth term of: 5, 8, 11, 14, ...',a:'Common difference d = 3. First term a = 5.\nnth term = 3n + 2\n(Check: n=1 → 5 ✓, n=2 → 8 ✓)',e:'Formula: first term + (n−1) × d = 5 + (n−1)×3 = 3n + 2.',s:'Algebra · Sequences'},
+    {q:'Differentiate y = 5x³ − 2x² + 7x − 4',a:'dy/dx = 15x² − 4x + 7',e:'Rule: y = axⁿ → dy/dx = naxⁿ⁻¹. Constants disappear. 7x → 7.',s:'Algebra · Differentiation'},
+  ],
+  geo:[
+    {q:'Name all 8 circle theorems',a:'1. Angle at centre = 2× angle at circumference\n2. Angles in same segment are equal\n3. Angle in semicircle = 90°\n4. Opposite angles of cyclic quad = 180°\n5. Tangent ⊥ radius\n6. Two tangents from external point are equal\n7. Alternate segment theorem\n8. Perpendicular from centre bisects chord',e:'In proofs: always name the theorem AND say why it applies.',s:'Geometry · Circle Theorems'},
+    {q:'Area scale factor vs linear scale factor',a:'If linear scale factor = k:\nArea scale factor = k²\nVolume scale factor = k³',e:'e.g. If linear SF = 3, area is 9× bigger, volume is 27× bigger.',s:'Geometry · Similarity'},
+    {q:'Sine rule: when to use it?',a:'a/sinA = b/sinB = c/sinC\nUse when: 2 sides + 1 opposite angle\nOR: 2 angles + 1 side',e:'The angle must be OPPOSITE to the side you pair it with.',s:'Trigonometry · Sine Rule'},
+    {q:'Cosine rule: when to use it?',a:'a² = b² + c² − 2bc cosA\nUse when: 3 sides known\nOR: 2 sides + INCLUDED angle',e:'To find angle: cosA = (b²+c²−a²)/2bc.',s:'Trigonometry · Cosine Rule'},
+    {q:'State the exact values for sin, cos, tan of 30°, 45° and 60°',a:'sin30=½ cos30=√3/2 tan30=1/√3\nsin45=√2/2 cos45=√2/2 tan45=1\nsin60=√3/2 cos60=½ tan60=√3',e:'Derive from equilateral triangle (30/60) and right isoceles triangle (45).',s:'Trigonometry · Exact Values'},
+    {q:'Find the magnitude of vector (−5, 12)',a:'|v| = √((-5)² + 12²) = √(25 + 144) = √169 = 13',e:'Use Pythagoras. Always positive.',s:'Geometry · Vectors'},
+    {q:'How do you describe a full rotation transformation?',a:'State: centre of rotation, angle, direction (clockwise/anticlockwise).\nAll three are required for full marks.',e:'Rotation 90° anticlockwise: (x,y) → (−y, x).',s:'Geometry · Transformations'},
+  ],
+  stat:[
+    {q:'How do you find the mean from a frequency table?',a:'Mean = Σ(f × x) / Σf\nMultiply each value by its frequency, add all products, divide by total frequency.',e:'For grouped data: use the MIDPOINT of each class as x.',s:'Statistics · Mean'},
+    {q:'What is frequency density and when do you use it?',a:'Frequency density = Frequency ÷ Class width\nUsed on the y-axis of a histogram with UNEQUAL class widths.\nArea of bar = frequency.',s:'Histogram rule: Height × Width = Frequency. If class width = 20, halve the height vs. width = 10.',e:'Statistics · Histograms'},
+    {q:'From a cumulative frequency graph, how do you find median, quartiles and IQR?',a:'n = total frequency\nMedian at n/2\nLower quartile (LQ) at n/4\nUpper quartile (UQ) at 3n/4\nIQR = UQ − LQ',e:'Plot CF against upper class boundary. Read off across then down.',s:'Statistics · Cumulative Frequency'},
+    {q:'P(A and B) without replacement — formula?',a:'P(A and B) = P(A) × P(B|A)\nwhere P(B|A) = probability of B given A has already happened.\nDenominator decreases by 1 for second pick.',e:'e.g. 4 red, 6 blue: P(RR) = 4/10 × 3/9 = 12/90 = 2/15',s:'Probability · Without Replacement'},
+    {q:'P(A or B) — addition rule?',a:'P(A or B) = P(A) + P(B) − P(A and B)\nIf mutually exclusive (cannot both happen): P(A or B) = P(A) + P(B)',e:'Use Venn diagrams to see overlap. P(A ∪ B) = P(A) + P(B) − P(A ∩ B).',s:'Probability · Addition Rule'},
+    {q:'What is conditional probability? State the formula.',a:'P(A|B) = P(A ∩ B) / P(B)\n"Probability of A given B has already occurred."',e:'Use when events are not independent. Find from Venn diagram or two-way table.',s:'Probability · Conditional'},
+  ],
+};
+
+let deck=[],idx=0,flipped=false;
+function ld(name,btn){document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');deck=[...decks[name]];idx=0;flipped=false;document.getElementById('fci').classList.remove('fl');uc();}
+function uc(){if(!deck.length)return;const c=deck[idx];document.getElementById('fcq').textContent=c.q;document.getElementById('fct2').textContent=c.s;document.getElementById('fat').textContent=c.q;document.getElementById('fab').textContent=c.a;document.getElementById('fae').textContent=c.e;document.getElementById('fcc').textContent=idx+1;document.getElementById('fctot').textContent=deck.length;document.getElementById('pf').style.width=((idx+1)/deck.length*100)+'%';document.getElementById('fp').disabled=idx===0;document.getElementById('fn').disabled=idx===deck.length-1;flipped=false;document.getElementById('fci').classList.remove('fl');}
+function fl(){flipped=!flipped;document.getElementById('fci').classList.toggle('fl',flipped);}
+function nxt(){if(idx<deck.length-1){idx++;uc();}}
+function prev(){if(idx>0){idx--;uc();}}
+function shuf(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;uc();}
+ld('num',document.querySelector('.dbtn'));
+</script>
+</body>
+</html>
